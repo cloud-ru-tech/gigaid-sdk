@@ -1,7 +1,8 @@
 {
   "extends": "@cloud-ru/ft-config-tsconfig",
   "compilerOptions": {
-    "baseUrl": "./"
+    "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.cache/gigaid-root.tsbuildinfo"
   },
   "include": [
     "packages/gigaid-sdk/src/**/*",
@@ -10,7 +11,10 @@
     "./rspack.shared.ts",
     "./packages/gigaid-runtime/rspack.config.ts"
   ],
-  "exclude": [
-    "node_modules"
+  "exclude": ["node_modules"],
+  "references": [
+    { "path": "./packages/gigaid-sdk/tsconfig.esm.json" },
+    { "path": "./packages/gigaid-sdk/tsconfig.cjs.json" },
+    { "path": "./packages/gigaid-runtime/tsconfig.build.json" }
   ]
 }

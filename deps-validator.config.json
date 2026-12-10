@@ -1,9 +1,0 @@
-{
-  "packages": {
-    "gigaid-sdk": {
-      "ignorePackagePatterns": [
-        "@cloud-ru/figma-tokens-giga-id"
-      ]
-    }
-  }
-}

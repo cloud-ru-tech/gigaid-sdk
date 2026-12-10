@@ -31,9 +31,10 @@ const config: Configuration = {
         key: path.resolve(__dirname, '../cert.key'),
       },
     },
-    static: {
-      directory: path.resolve(__dirname, 'playground'),
-    },
+    static: [
+      { directory: path.resolve(__dirname, 'playground') },
+      { directory: path.resolve(__dirname, 'packages/gigaid-runtime/dist'), publicPath: '/runtime' },
+    ],
   },
 };
 

@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'SB Sans Interface';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/SBSansUI-Semibold.otf') format('opentype');
+}

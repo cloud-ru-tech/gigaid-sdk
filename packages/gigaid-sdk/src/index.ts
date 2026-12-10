@@ -1,3 +1,3 @@
 // Public API of @cloud-ru/gigaid-sdk.
-// Add exports for SDK methods and types here.
-export {};
+export { GigaIdButton } from './components/GigaIdButton.js';
+export type { GigaIdButtonProps, GigaIdLocale, GigaIdTheme } from './types/index.js';

@@ -9,15 +9,10 @@
     "declaration": true,
     "declarationMap": false,
     "sourceMap": false,
-    "incremental": false,
-    "composite": false,
+    "incremental": true,
+    "composite": true,
     "verbatimModuleSyntax": false
   },
-  "include": [
-    "./src/**/*"
-  ],
-  "exclude": [
-    "./dist",
-    "./node_modules"
-  ]
+  "include": ["./src/**/*"],
+  "exclude": ["./dist", "./node_modules"]
 }

@@ -2,7 +2,8 @@
 
 Монорепозиторий для разработки и публикации npm SDK и готового браузерного runtime
 GigaID. SDK предназначен для приложений со своей сборкой, runtime — для подключения
-через обычный `<script>` или ES-модуль. Публичный API авторизации OAuth 2.0 / PKCE.
+через обычный `<script>` или ES-модуль. Сейчас доступна визуальная кнопка на Snack v2;
+публичный API авторизации OAuth 2.0 / PKCE.
 
 ## Структура
 
@@ -18,7 +19,8 @@ GigaID. SDK предназначен для приложений со своей
   `dist/gigaid-sdk.js` не входит в npm-пакет.
 - `packages/gigaid-runtime/rspack.config.ts` — сборка двух форматов runtime.
 - `rspack.shared.ts` — общие настройки Rspack для playground и runtime:
-  разрешение расширений файлов и обработка TypeScript/JSX через SWC.
+  разрешение расширений, обработка TypeScript/JSX через SWC, встроенная обработка
+  CSS Modules, включение стилей и шрифтов в JavaScript.
 - `pnpm-workspace.yaml` и `lerna.json` — управление пакетами в монорепозитории
   и их версиями/публикацией.
 
@@ -45,8 +47,11 @@ pnpm pack:check          # Сборка SDK и просмотр состава n
 pnpm pack:runtime:check  # Сборка runtime и просмотр состава npm-пакета без публикации
 ```
 
-SDK собирается TypeScript-компилятором. Runtime собирается Rspack из общей точки
-входа `packages/gigaid-runtime/src/index.ts`; после бандлов `tsc` создаёт декларации.
+SDK собирается TypeScript-компилятором; CSS и шрифт копируются в оба формата.
+Runtime собирается Rspack из `packages/gigaid-runtime/src/index.ts` и использует
+SDK через workspace-зависимость. `build:runtime` сначала собирает SDK, затем
+вызывает `build:runtime:bundle`; `build:packages` выполняет эти шаги без повторной
+сборки SDK.
 
 В `packages/gigaid-runtime/dist` формируются:
 
@@ -70,9 +75,10 @@ SDK собирается TypeScript-компилятором. Runtime собир
 - `build:ts` — обе TypeScript-сборки SDK.
 - `build:package` — полная npm-сборка SDK.
 - `build:runtime` — браузерная и ESM-сборки runtime с декларациями TypeScript.
+- `build:runtime:bundle` — только бандлы и декларации runtime; требует уже собранный SDK.
 - `build:packages` — полная сборка SDK и runtime.
 - `pack:check` / `pack:runtime:check` — собрать и посмотреть состав соответствующего npm-пакета.
 - `lerna:list` / `lerna:version` / `lerna:publish` — пакеты, версии, публикация.
 - `deps` / `reinstall` — установка / переустановка зависимостей.
-- `tsc` — TypeScript-проверка исходников обоих пакетов и конфигураций сборки.
+- `tsc` — сборка зависимых TypeScript-проектов и проверка исходников и конфигов через `tsc -b`.
 - `eslint:fix` — исправление ESLint в исходниках всех пакетов.

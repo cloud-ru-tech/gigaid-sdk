@@ -9,9 +9,11 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "noEmit": false,
-    "incremental": false,
-    "composite": false
+    "incremental": true,
+    "composite": true,
+    "tsBuildInfoFile": "./dist/runtime.tsbuildinfo"
   },
   "include": ["src/**/*"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules"],
+  "references": [{ "path": "../gigaid-sdk/tsconfig.esm.json" }]
 }
