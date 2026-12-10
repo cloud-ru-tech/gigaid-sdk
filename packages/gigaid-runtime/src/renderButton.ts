@@ -8,11 +8,12 @@ import { waitForContainer } from './utils/waitForContainer.js';
 
 const roots = new WeakMap<HTMLElement, Root>();
 
-/** Finds the container and requests a React render of the visual-only button. */
+/** Finds the container and requests a React render of the button with the supplied click handler. */
 export async function renderButton({
   container,
   locale = 'ru',
   theme = 'light',
+  onClick,
   timeoutMs,
   signal,
 }: RenderButtonOptions): Promise<RenderButtonResult> {
@@ -33,7 +34,7 @@ export async function renderButton({
     roots.set(result.container, root);
   }
 
-  root.render(createElement(GigaIdButton, { locale, theme }));
+  root.render(createElement(GigaIdButton, { locale, theme, onClick }));
 
   return result;
 }

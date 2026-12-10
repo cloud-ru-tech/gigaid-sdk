@@ -1,6 +1,8 @@
 import type { GigaIdLocale, GigaIdTheme } from '@cloud-ru/gigaid-sdk';
 
 export type RenderButtonOptions = {
+  /** Called when the button is clicked; connect auth.login() here to start authorization. */
+  onClick?: () => void;
   container: string | HTMLElement;
   locale?: GigaIdLocale;
   theme?: GigaIdTheme;

@@ -27,7 +27,9 @@
     "eslint:fix": "eslint \"packages/*/src/**/*.{ts,tsx}\" --fix",
     "build:runtime": "pnpm build:package && pnpm build:runtime:bundle",
     "build:runtime:bundle": "rspack build --config packages/gigaid-runtime/rspack.config.ts --config-loader jiti --mode production && tsc -b ./packages/gigaid-runtime/tsconfig.build.json",
-    "pack:runtime:check": "pnpm build:runtime && npm pack ./packages/gigaid-runtime --dry-run"
+    "pack:runtime:check": "pnpm build:runtime && npm pack ./packages/gigaid-runtime --dry-run",
+    "test:unit": "vitest run",
+    "test:unit:local": "vitest"
   },
   "devDependencies": {
     "@cloud-ru/eslint-config": "3.1.7",
@@ -37,6 +39,8 @@
     "@rspack/cli": "2.2.8",
     "@rspack/core": "2.2.8",
     "@rspack/dev-server": "2.2.1",
+    "@cloud-ru/ft-config-vitest": "1.3.3",
+    "vitest": "4.1.8",
     "@types/node": "24.10.1",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",

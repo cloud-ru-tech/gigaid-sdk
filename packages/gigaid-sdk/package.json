@@ -14,6 +14,16 @@
         "types": "./dist/cjs/index.d.ts",
         "default": "./dist/cjs/index.js"
       }
+    },
+    "./auth": {
+      "import": {
+        "types": "./dist/esm/auth/index.d.ts",
+        "default": "./dist/esm/auth/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/auth/index.d.ts",
+        "default": "./dist/cjs/auth/index.js"
+      }
     }
   },
   "files": [
@@ -30,9 +40,17 @@
   "dependencies": {
     "@cloud-ru/ds-button": "1.0.8",
     "@cloud-ru/ds-figma-variables": "3.1.0",
-    "@cloud-ru/ds-theme": "2.1.0"
+    "@cloud-ru/ds-theme": "2.1.0",
+    "oauth4webapi": "3.8.8"
   },
   "peerDependencies": {
     "react": "^18.2.0"
+  },
+  "typesVersions": {
+    "*": {
+      "auth": [
+        "dist/esm/auth/index.d.ts"
+      ]
+    }
   }
 }

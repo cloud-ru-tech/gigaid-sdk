@@ -12,11 +12,11 @@ const labels: Record<GigaIdLocale, string> = {
   en: 'Sign in with GigaID',
 };
 
-/** Visual-only login button shared by npm SDK and browser runtime. */
-export function GigaIdButton({ locale = 'ru', theme = 'light' }: GigaIdButtonProps): ReactElement {
+/** Login button shared by npm SDK and browser runtime. */
+export function GigaIdButton({ locale = 'ru', theme = 'light', onClick }: GigaIdButtonProps): ReactElement {
   return (
     <GigaIdThemeProvider theme={theme}>
-      <Button view='filled' label={labels[locale]} appearance='primary' size='l' />
+      <Button view='filled' label={labels[locale]} appearance='primary' size='l' onClick={onClick} />
     </GigaIdThemeProvider>
   );
 }
