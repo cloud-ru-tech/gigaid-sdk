@@ -1,0 +1,4 @@
+include:
+  - project: sbercloud-ui/cicd
+    ref: master
+    file: /gitlab-ci-gigaid-sdk.yml

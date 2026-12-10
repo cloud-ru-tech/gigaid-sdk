@@ -1,0 +1,13 @@
+{
+  "npmClient": "pnpm",
+  "packages": ["packages/*"],
+  "version": "independent",
+  "command": {
+    "publish": {
+      "registry": "https://registry.npmjs.org/"
+    },
+    "version": {
+      "ignoreChanges": ["**/*.md", "**/*.MD", "**/*.mdx", "**/*.MDX"]
+    }
+  }
+}

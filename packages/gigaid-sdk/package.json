@@ -1,0 +1,29 @@
+{
+  "name": "@cloud-ru/gigaid-sdk",
+  "version": "0.0.0",
+  "description": "GigaID SDK",
+  "license": "Apache-2.0",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist/cjs",
+    "dist/esm"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@cloud-ru/figma-tokens-giga-id": "19.0.5"
+  }
+}

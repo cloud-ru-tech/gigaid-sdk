@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+coverage/
+reports/
+*.tsbuildinfo
+*.tgz
+
+# Logs and cache
+*.log
+.eslintcache
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.idea/
+.vscode/
+.history/
+.DS_Store

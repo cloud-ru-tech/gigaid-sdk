@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+shamefullyHoist: true
+sideEffectsCache: false
+ignoredBuiltDependencies:
+  - core-js-pure
+  - ejs
+  - esbuild
+  - unrs-resolver
+  - "@parcel/watcher"
+onlyBuiltDependencies:
+  - "@cloud-ru/ft-config-husky"
