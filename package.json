@@ -16,15 +16,17 @@
     "build:packages:cjs": "tsc -p ./packages/gigaid-sdk/tsconfig.cjs.json",
     "build:ts": "pnpm build:packages:esm && pnpm build:packages:cjs",
     "build:package": "pnpm clean:dist && pnpm build:ts",
-    "build:packages": "pnpm build:package",
+    "build:packages": "pnpm build:package && pnpm build:runtime",
     "pack:check": "pnpm build:package && npm pack ./packages/gigaid-sdk --dry-run",
     "lerna:list": "lerna ls --all",
     "lerna:version": "lerna version --conventional-commits",
-    "lerna:publish": "pnpm build:package && lerna publish from-git",
+    "lerna:publish": "pnpm build:packages && lerna publish from-git",
     "deps": "pnpm i",
     "reinstall": "rm -rf node_modules && rm -rf pnpm-lock.yaml && pnpm deps",
     "tsc": "npx tsc --noEmit --emitDeclarationOnly false",
-    "eslint:fix": "npx eslint ./packages/gigaid-sdk/src --fix"
+    "eslint:fix": "eslint \"packages/*/src/**/*.{ts,tsx}\" --fix",
+    "build:runtime": "rspack build --config packages/gigaid-runtime/rspack.config.ts --config-loader jiti --mode production && tsc -p ./packages/gigaid-runtime/tsconfig.build.json",
+    "pack:runtime:check": "pnpm build:runtime && npm pack ./packages/gigaid-runtime --dry-run"
   },
   "devDependencies": {
     "@cloud-ru/eslint-config": "3.1.7",

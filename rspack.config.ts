@@ -2,7 +2,10 @@ import path from 'path';
 
 import type { Configuration } from '@rspack/core';
 
+import { sharedConfig } from './rspack.shared';
+
 const config: Configuration = {
+  ...sharedConfig,
   mode: 'development',
   entry: path.resolve(__dirname, 'packages/gigaid-sdk/src/index.ts'),
   output: {
@@ -13,27 +16,6 @@ const config: Configuration = {
       type: 'window',
     },
     clean: true,
-  },
-  resolve: {
-    extensions: ['.ts', '.tsx', '.js', '.jsx'],
-  },
-  module: {
-    rules: [
-      {
-        test: /\.[jt]sx?$/,
-        exclude: /node_modules/,
-        use: {
-          loader: 'builtin:swc-loader',
-          options: {
-            jsc: {
-              parser: { syntax: 'typescript', tsx: true },
-              transform: { react: { runtime: 'automatic' } },
-            },
-            env: { targets: '> 0.25%, not dead, node 16' },
-          },
-        },
-      },
-    ],
   },
   watchOptions: {
     ignored: /[\\/](?:node_modules|\.git|dist)(?:[\\/]|$)/,

@@ -1,24 +1,29 @@
-# GigaID SDK
+# GigaID SDK и runtime
 
-Репозиторий для разработки и публикации **GigaID SDK** — набора инструментов для
-интеграции авторизации через GigaID в приложения партнёров. Планируется публичный
-npm-пакет с API OAuth 2.0 / OpenID Connect и PKCE;
-будет предоставляться отдельный готовый браузерный runtime для подключения.
+Монорепозиторий для разработки и публикации npm SDK и готового браузерного runtime
+GigaID. SDK предназначен для приложений со своей сборкой, runtime — для подключения
+через обычный `<script>` или ES-модуль. Публичный API авторизации OAuth 2.0 / PKCE.
 
 ## Структура
 
 - `packages/gigaid-sdk` — исходники **публикуемого** npm-пакета
   `@cloud-ru/gigaid-sdk`. После сборки `dist/esm` и `dist/cjs` предназначены для
-  потребителей пакета.
+  потребителей пакета. [README пакета](packages/gigaid-sdk/README.md).
+- `packages/gigaid-runtime` — исходники **публикуемого** пакета
+  `@cloud-ru/gigaid-runtime`. Содержит браузерную и ESM-сборки с одинаковым API.
+  [Подключение runtime](packages/gigaid-runtime/README.md).
 - `playground` — **локальная** HTML-страница для ручной проверки браузерной
   сборки. Не публикуется отдельно и не является публичным демо-сайтом.
 - `rspack.config.ts` — сборка только для локального playground; выходной файл
   `dist/gigaid-sdk.js` не входит в npm-пакет.
+- `packages/gigaid-runtime/rspack.config.ts` — сборка двух форматов runtime.
+- `rspack.shared.ts` — общие настройки Rspack для playground и runtime:
+  разрешение расширений файлов и обработка TypeScript/JSX через SWC.
 - `pnpm-workspace.yaml` и `lerna.json` — управление пакетами в монорепозитории
   и их версиями/публикацией.
 
-Корневой `package.json` содержит `private: true`: корень не публикуется. Для
-публичной публикации используется манифест `packages/gigaid-sdk/package.json`.
+Корневой `package.json` содержит `private: true`: корень не публикуется.
+SDK и runtime публикуются по собственным манифестам `packages/*/package.json`.
 Публикация в npm запланирована после реализации API и настройки доступа к registry.
 
 ## Разработка
@@ -33,12 +38,28 @@ pnpm start:https
 ## Сборка и публикация
 
 ```bash
-pnpm build:package  # Сборка npm SDK: ESM + CJS + декларации TypeScript
-pnpm pack:check     # Просмотр состава пакета без публикации
+pnpm build:packages      # Сборка SDK и runtime
+pnpm build:package       # Только SDK: ESM + CJS + декларации TypeScript
+pnpm build:runtime       # Только runtime: браузерный бандл + ESM + декларации
+pnpm pack:check          # Сборка SDK и просмотр состава npm-пакета без публикации
+pnpm pack:runtime:check  # Сборка runtime и просмотр состава npm-пакета без публикации
 ```
 
+SDK собирается TypeScript-компилятором. Runtime собирается Rspack из общей точки
+входа `packages/gigaid-runtime/src/index.ts`; после бандлов `tsc` создаёт декларации.
+
+В `packages/gigaid-runtime/dist` формируются:
+
+- `gigaid-runtime.js` — обычный браузерный скрипт с `window.GigaIdRuntime`;
+- `gigaid-runtime.mjs` — ES-модуль с именованными экспортами;
+- `index.d.ts` — декларации TypeScript.
+
+Конфигурация `browser` очищает `dist` через `output.clean: true`. Конфигурация `esm`
+зависит от `browser` и выполняется после неё, сохраняя оба бандла в одном каталоге.
+
 Публикация после настройки registry и авторизации: `pnpm lerna:version`,
-затем `pnpm lerna:publish` для пакетов, на которые созданы Git-теги.
+затем `pnpm lerna:publish`: команда собирает оба пакета и публикует пакеты,
+на которые созданы Git-теги.
 
 ## NPM scripts
 
@@ -47,8 +68,11 @@ pnpm pack:check     # Просмотр состава пакета без пуб
 - `clean:dist` — удалить артефакты npm SDK.
 - `build:packages:esm` / `build:packages:cjs` — TypeScript-сборки SDK.
 - `build:ts` — обе TypeScript-сборки SDK.
-- `build:package` / `build:packages` — полная npm-сборка SDK.
-- `pack:check` — проверить состав npm-пакета.
+- `build:package` — полная npm-сборка SDK.
+- `build:runtime` — браузерная и ESM-сборки runtime с декларациями TypeScript.
+- `build:packages` — полная сборка SDK и runtime.
+- `pack:check` / `pack:runtime:check` — собрать и посмотреть состав соответствующего npm-пакета.
 - `lerna:list` / `lerna:version` / `lerna:publish` — пакеты, версии, публикация.
 - `deps` / `reinstall` — установка / переустановка зависимостей.
-- `tsc` / `eslint:fix` — TypeScript-проверка / исправление ESLint.
+- `tsc` — TypeScript-проверка исходников обоих пакетов и конфигураций сборки.
+- `eslint:fix` — исправление ESLint в исходниках всех пакетов.

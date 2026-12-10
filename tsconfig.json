@@ -5,7 +5,10 @@
   },
   "include": [
     "packages/gigaid-sdk/src/**/*",
-    "./rspack.config.ts"
+    "packages/gigaid-runtime/src/**/*",
+    "./rspack.config.ts",
+    "./rspack.shared.ts",
+    "./packages/gigaid-runtime/rspack.config.ts"
   ],
   "exclude": [
     "node_modules"
