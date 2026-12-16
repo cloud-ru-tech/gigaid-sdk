@@ -2,6 +2,12 @@
   "name": "@cloud-ru/gigaid-sdk",
   "version": "0.1.0",
   "description": "GigaID SDK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloud-ru-tech/gigaid-sdk.git",
+    "directory": "packages/gigaid-sdk"
+  },
+  "homepage": "https://github.com/cloud-ru-tech/gigaid-sdk/tree/master/packages/gigaid-sdk",
   "license": "Apache-2.0",
   "types": "./dist/esm/index.d.ts",
   "exports": {
@@ -28,7 +34,9 @@
   },
   "files": [
     "dist/cjs",
-    "dist/esm"
+    "dist/esm",
+    "./CHANGELOG.md",
+    "./LICENSE"
   ],
   "sideEffects": [
     "**/*.css",

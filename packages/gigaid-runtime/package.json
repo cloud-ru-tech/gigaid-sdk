@@ -2,6 +2,12 @@
   "name": "@cloud-ru/gigaid-runtime",
   "version": "0.1.0",
   "description": "GigaID browser runtime for script and ES module integration",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloud-ru-tech/gigaid-sdk.git",
+    "directory": "packages/gigaid-runtime"
+  },
+  "homepage": "https://github.com/cloud-ru-tech/gigaid-sdk/tree/master/packages/gigaid-runtime",
   "license": "Apache-2.0",
   "module": "./dist/gigaid-runtime.mjs",
   "types": "./dist/index.d.ts",
@@ -17,7 +23,9 @@
   "jsdelivr": "./dist/gigaid-runtime.js",
   "files": [
     "dist",
-    "!dist/*.tsbuildinfo"
+    "!dist/*.tsbuildinfo",
+    "./CHANGELOG.md",
+    "./LICENSE"
   ],
   "publishConfig": {
     "access": "public"
