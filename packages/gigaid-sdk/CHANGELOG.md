@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.1.1](https://github.com/cloud-ru-tech/gigaid-sdk/compare/@cloud-ru/gigaid-sdk@0.1.0...@cloud-ru/gigaid-sdk@0.1.1) (2026-12-16)
+
+### Bug Fixes
+
+- **GIGAID-933:** repoint links ([d82dd84](https://github.com/cloud-ru-tech/gigaid-sdk/commit/d82dd8477c222570a1e16f7d43eceb98df7329e1))
+
 # 0.1.0 (2026-12-10)
 
 ### Features

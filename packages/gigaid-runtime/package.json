@@ -1,6 +1,6 @@
 {
   "name": "@cloud-ru/gigaid-runtime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GigaID browser runtime for script and ES module integration",
   "repository": {
     "type": "git",
